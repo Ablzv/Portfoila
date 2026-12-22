@@ -40,46 +40,36 @@ const SKILLS = [
 
 const PROJECTS = [
   {
+    title: "Harvest",
+    desc: "Daladan oshxonagacha bo'lgan bozor — mahsulotlarni 6 soatda yetkazish uchun web ilova.",
+    tags: ["React", "Vite", "CSS"],
+    video: "/Harvest.mp4",
+    link: "https://harvest-theta-fawn.vercel.app/",
+    external: true,
+  },
+  {
+    title: "Harvest-ilova",
+    desc: "Harvest loyihasining ilova (demo) ko'rinishi — bozor va buyurtmalar bilan ishlash.",
+    tags: ["React", "Vite", "CSS"],
+    video: "/Harvest-ilova.mp4",
+    link: "https://harvest-demoapp.vercel.app/",
+    external: true,
+  },
+  {
+    title: "Internet magazin",
+    desc: "Onlayn do'kon: mahsulotlar katalogi, savatcha va buyurtma qabul qilish.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    video: "/Internet-magazine.mp4",
+    link: "https://github.com/Ablzv",
+    external: false,
+  },
+  {
     title: "EduTrack",
     desc: "Ta'lim jarayonini kuzatish uchun yaratilgan loyiha: guruhlar, darslar va o'quvchilar natijalarini bitta joyda yuritish.",
     tags: ["React", "JavaScript", "CSS"],
-    gradient: "linear-gradient(135deg, #6366f1, #a855f7)",
-    link: "https://github.com/Ablzv",
-  },
-  {
-    title: "Portfolio #1",
-    desc: "Birinchi shaxsiy portfolio saytim — komponentlar, animatsiyalar va responsiv tuzilmani shu loyihada o'rgandim.",
-    tags: ["HTML", "CSS", "JavaScript"],
-    gradient: "linear-gradient(135deg, #06b6d4, #3b82f6)",
-    link: "https://github.com/Ablzv",
-  },
-  {
-    title: "Portfolio #2",
-    desc: "Ikkinchi, yanada zamonaviy portfolio versiyasi: toza dizayn, silliq animatsiyalar va tez yuklanish.",
-    tags: ["React", "Vite", "CSS"],
-    gradient: "linear-gradient(135deg, #f97316, #ec4899)",
-    link: "https://github.com/Ablzv",
-  },
-  {
-    title: "Netflix Clone",
-    desc: "Netflix interfeysidan ilhomlangan klon: filmlar ro'yxati, kategoriyalar va karta ko'rinishidagi dizayn.",
-    tags: ["React", "API", "CSS"],
-    gradient: "linear-gradient(135deg, #ef4444, #7f1d1d)",
-    link: "https://github.com/Ablzv",
-  },
-  {
-    title: "Kiyim do'koni bot",
-    desc: "Kiyim-kechak do'koni uchun Telegram bot: mahsulotlar katalogi, savatcha va buyurtma qabul qilish.",
-    tags: ["Telegram Bot", "Node.js"],
-    gradient: "linear-gradient(135deg, #10b981, #0ea5e9)",
-    link: "https://github.com/Ablzv",
-  },
-  {
-    title: "@MatsuPlayBot",
-    desc: "YouTuber uchun yaratilgan Telegram bot — kanal va video ma'lumotlarini, foydali havolalarni obunachilarga yetkazib beradi.",
-    tags: ["Telegram Bot", "YouTube API"],
-    gradient: "linear-gradient(135deg, #a855f7, #ec4899)",
-    link: "https://t.me/MatsuPlayBot",
+    video: "/EduTrack.mp4",
+    link: "https://github.com/Ablzv/EduTrack",
+    external: false,
   },
 ];
 
@@ -1006,20 +996,29 @@ export default function App() {
             <p className="section__kicker">03 — Loyihalar</p>
           </Reveal>
           <h2 className="section__title">
-            <SplitText text="Tanlangan ishlar" step={90} />
+            <SplitText text="Top loyihalar" step={90} />
           </h2>
           <Reveal delay={120}>
             <p className="projects__lead">
-              Har bir loyiha GitHub'da — bosib ko'ring va kod bilan tanishing.
+              Loyiha ustiga bosib, jonli saytini yoki GitHub kodini ko'ring.
             </p>
           </Reveal>
 
           <div className="cards">
             {PROJECTS.map((p, i) => (
               <Reveal key={p.title} delay={i * 120}>
-                <article className="card">
-                  <div className="card__thumb" style={{ background: p.gradient }}>
-                    <span>{p.title}</span>
+                <a className="card" href={p.link} target="_blank" rel="noreferrer">
+                  <div className="card__thumb">
+                    <video
+                      className="card__video"
+                      src={p.video}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="auto"
+                      aria-label={`${p.title} loyihasi videosi`}
+                    />
                   </div>
                   <div className="card__body">
                     <h3>{p.title}</h3>
@@ -1029,11 +1028,11 @@ export default function App() {
                         <span key={t}>{t}</span>
                       ))}
                     </div>
-                    <a className="card__link" href={p.link}>
-                      Batafsil <span>→</span>
-                    </a>
+                    <span className="card__link">
+                      {p.external ? "Saytni ochish" : "GitHub'da ko'rish"} <span>→</span>
+                    </span>
                   </div>
-                </article>
+                </a>
               </Reveal>
             ))}
           </div>
